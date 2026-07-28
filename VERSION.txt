@@ -1,0 +1,20 @@
+Quiz Engine: Samsen Math + Science
+Version: 3.4
+Updated: 2026-07-28
+
+Math explanation rebuild:
+- Replaced 120 remaining template-like Samsen math explanations.
+- Added formulas, substitutions, unit conversions, and actual calculations.
+- Preserved the question bank answers and all non-math data.
+
+Math targeted correction v3.3:
+- Rebuilt 2 right-triangle explanations that incorrectly said data was insufficient.
+- Expanded 2 decimal-time explanations into explicit calculations.
+- Corrected 4 mismatched tips/explanations for tiered commission and ratio questions.
+
+Math consistency correction v3.4:
+- Rebuilt the two tank-fraction solutions with four explicit steps and answer checks.
+- Reclassified those questions from MATH-08 to MATH-03.
+- Replaced 289 topic-derived tips with guidance selected from each question's actual content.
+
+Science explanations: v3
