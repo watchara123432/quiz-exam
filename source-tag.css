@@ -1,0 +1,8 @@
+.tags {
+  flex-wrap: wrap;
+}
+
+.tags .source-tag {
+  background: #eeefff;
+  color: #6656ad;
+}

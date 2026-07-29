@@ -1,6 +1,26 @@
-Quiz Engine: Samsen Math + Science
-Version: 3.4
-Updated: 2026-07-28
+Quiz Engine: Complete Question Bank
+Version: 3.7
+Updated: 2026-07-29
+
+Question source badge v3.7:
+- Added source and Buddhist year before the topic badge in Study and Exam modes.
+- Supports Samsen normal/special, TEDET, SVCH, and O-NET automatically.
+- Verified source labels for all 4,045 ready questions.
+
+TEDET Science image correction v3.6:
+- Re-cropped all 94 referenced figures from the original yearly PDFs.
+- Used exact embedded-image bounds for 84 figures and reviewed manual bounds for 10 vector/mixed figures.
+- Removed adjacent question fragments and restored missing tables, labels, and grouped components.
+- Kept bank/data.js, answers, question IDs, and the Quiz Engine code unchanged.
+
+TEDET Science integration v3.5:
+- Added TEDET Science P.6 from 2563-2568: 180 original questions converted into 388 practice items.
+- 382 items are ready; 6 ambiguous or officially cancelled items remain review-only.
+- Added 94 referenced figure files and verified every image path.
+- Added shared context to 208 dependent sub-items so they remain answerable when shuffled independently.
+- Corrected 11 extracted topic assignments from SCI-11 to SCI-06 where evaporation, condensation, or separation was the main concept.
+- Standardized TEDET source metadata and enabled the existing TEDET source filter for Science.
+- Added shared context to Exam-mode review output.
 
 Math explanation rebuild:
 - Replaced 120 remaining template-like Samsen math explanations.
