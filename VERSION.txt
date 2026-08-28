@@ -1,15 +1,6 @@
 Quiz Engine: Complete Question Bank
-Version: 3.8
-Updated: 2026-08-28
-
-TESET English integration v3.8:
-- Added TESET English P.4-P.6 for 2562, 2564-2569: 680 questions across 7 papers.
-- 677 items are ready; 3 are review-only (2 officially free-marked, 1 with two accepted answers).
-- Verified every answer against the official answer key for each year.
-- Explanations include the answer, Thai reasoning, an English summary, and per-choice glosses for vocabulary items.
-- Passages, notices, tables, and charts are stored in sharedContext so items stay answerable when shuffled.
-- Added 17 figure files for signs, notices, street maps, and picture-based items.
-- Added the TESET source filter and TESET source badge.
+Version: 3.7
+Updated: 2026-07-29
 
 Question source badge v3.7:
 - Added source and Buddhist year before the topic badge in Study and Exam modes.
