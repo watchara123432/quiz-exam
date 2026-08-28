@@ -1,6 +1,21 @@
 Quiz Engine: Complete Question Bank
-Version: 3.7
-Updated: 2026-07-29
+Version: 3.9
+Updated: 2026-08-28
+
+Reorganization + TESET v3.9:
+- Merged duplicate English topics: 8 -> 4 (ENG-01..ENG-04). The 5 Thai-named
+  topics held O-NET questions only (168) and duplicated the English-named ones,
+  hiding those questions from the matching topic filter.
+- Split bank/data.js (10.3 MB, render-blocking) into bank/index.js (12 KB
+  manifest) plus one file per subject, loaded on demand. First paint: 12 KB.
+- Added ?v= cache busting to every asset, so a browser can no longer serve a
+  stale mix of two versions.
+- Added whole-paper mode: pick an exam set to answer it in original sheet order
+  (originalNo, then subPart) with no shuffling. 51 sets available.
+- Added acceptedIndexes so officially multi-answer questions grade correctly
+  instead of being held back as review-only.
+- Added TESET English P.4-P.6 for 2562, 2564-2569: 680 questions in 7 papers,
+  all ready and selectable as whole papers.
 
 Question source badge v3.7:
 - Added source and Buddhist year before the topic badge in Study and Exam modes.

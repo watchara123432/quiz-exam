@@ -2,3 +2,10 @@
 
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .16em;font-size:.92em}.frac>span:first-child{border-bottom:1.4px solid currentColor;padding:0 .2em .08em}.frac>span:last-child{padding:.08em .2em 0}
 .question-image{display:block;max-width:100%;max-height:460px;object-fit:contain;margin:16px auto;border-radius:14px;background:#fff;padding:8px;box-shadow:0 4px 14px #9b66851c}.shared-context{white-space:pre-wrap;background:#fff7fb;border:1px solid #f2cddd;border-radius:14px;padding:14px 16px;margin:12px 0;line-height:1.75}.grid-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.grid-choice{display:flex;gap:8px;align-items:flex-start;text-align:left;padding:12px;border:2px solid #ead8e1;border-radius:12px;background:#fff}.grid-choice.selected{border-color:#d75f94;background:#fff1f7}.grid-choice.correct{border-color:#45a16b;background:#eefbf3}.grid-choice.wrong{border-color:#df6374;background:#fff0f2}.grid-code{font-weight:800;color:#a23f6d}.grid-submit{margin-top:14px}@media(max-width:620px){.grid-answers{grid-template-columns:1fr}.question-image{max-height:340px}}
+
+/* v3.9 — ช่องเลือกชุดข้อสอบ */
+.fields label.wide{grid-column:1/-1}
+.fields .hint{display:block;margin-top:6px;font-size:12px;font-weight:400;color:var(--muted)}
+.fields select:disabled{background:#f7f4f8;color:var(--muted);cursor:not-allowed}
+#noTag{background:#f0ecfa;color:var(--purple)}
+button:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
