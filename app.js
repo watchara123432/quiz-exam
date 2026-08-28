@@ -120,7 +120,8 @@ function fillSets() {
   const m = meta(), src = els.source.value, keep = els.set.value;
   els.set.innerHTML = '<option value="">— สุ่มจากทุกชุด —</option>';
   const list = (m ? m.sets : []).filter(s => !src || s.src === src);
-  list.forEach(s => els.set.add(new Option(`${s.label} · ${s.n} ข้อ`, s.id)));
+  list.forEach(s => els.set.add(new Option(
+    s.max ? `${s.label} · ${s.n} จาก ${s.max} ข้อ` : `${s.label} · ${s.n} ข้อ`, s.id)));
   if (list.some(s => s.id === keep)) els.set.value = keep;
   els.set.disabled = !list.length;
   if (!list.length) els.set.options[0].textContent = '— วิชานี้ยังไม่ได้แยกชุด —';
@@ -136,7 +137,9 @@ function updateAvailability() {
   else if (sequential) {
     const s = m.sets.find(x => x.id === els.set.value);
     n = s ? s.n : 0;
-    note = `จะทำทั้งชุด ${n} ข้อ เรียงตามเลขข้อจริงในกระดาษ ไม่สุ่ม`;
+    note = s && s.max
+      ? `จะทำ ${n} ข้อ เรียงตามเลขข้อจริงในกระดาษ ไม่สุ่ม — ชุดนี้เก็บมาได้ไม่ครบ (กระดาษจริงมี ${s.max} ข้อ) เลขข้อจะข้ามบ้าง`
+      : `จะทำทั้งชุด ${n} ข้อ เรียงตามเลขข้อจริงในกระดาษ ไม่สุ่ม`;
   } else {
     const src = els.source.value, tp = els.topic.value;
     n = m.topics.filter(t => !tp || t.name === tp)
