@@ -1,6 +1,14 @@
 Quiz Engine: Complete Question Bank
-Version: 3.12
+Version: 3.14
 Updated: 2026-12-15
+
+v3.14: เมนู "ที่มาข้อสอบ" ของวิชาสังคมศึกษา แยกตามโรงเรียน (สามเสนห้องปกติ / บดินทรเดชา / สตรีวิทยา / สวนกุหลาบวิทยาลัย / หอวัง) แทน "Pre-test โรงเรียนอื่น" — app.js แยก key จาก sourceName (pre_bodindecha, pre_satri, pre_suankularb, pre_horwang)
+
+Bodindecha normal-class pretests v3.13:
+- เพิ่มข้อสอบ Pre-test บดินทรเดชา (สิงห์ สิงหเสนี) ห้องเรียนทั่วไป วิชาสังคมศึกษา ปี 2567 (30 ข้อ), 2568 (30 ข้อ), 2569 (25 ข้อ) รวม 85 ข้อ
+- set id: PRETEST_SCHOOL-SOC-BDN-25xx | 2569 ใช้เฉลยที่วงไว้ในไฟล์เฉลย | 2567-2568 ไม่มีเฉลยทางการ จัดทำเฉลยเอง
+- ข้อกำกวมให้คะแนนหลายคำตอบ (acceptedIndexes): 67-35, 67-43, 67-44, 67-51
+- ตัดชื่อบุคคลจริงในข้อ 67-39 และสรุปความเนื้อเพลงในข้อ 68-36 แทนการยกเนื้อเพลงทั้งท่อน
 
 Satriwithaya normal-class pretests v3.12:
 - Added 90 social-studies questions (2567, 2568, 2569) OCR'd from scans and

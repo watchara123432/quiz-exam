@@ -74,11 +74,23 @@ const SRC_LABEL = {
   samsen_normal: 'สามเสนห้องปกติ', samsen_special: 'สามเสนห้องพิเศษ',
   tedet: 'TEDET', teset: 'TESET', svch: 'สวช.', onet: 'O-NET',
   pretest_school: 'Pre-test โรงเรียนอื่น',
+  pre_bodindecha: 'บดินทรเดชา', pre_satri: 'สตรีวิทยา',
+  pre_suankularb: 'สวนกุหลาบวิทยาลัย', pre_horwang: 'หอวัง',
 };
+/* แยก Pre-test โรงเรียนอื่นเป็นรายโรงเรียน ตาม sourceName */
+const SCHOOL_KEY = {
+  'บดินทร': 'pre_bodindecha', 'สตรีวิทยา': 'pre_satri',
+  'สวนกุหลาบ': 'pre_suankularb', 'หอวัง': 'pre_horwang',
+};
+function schoolKey(q) {
+  const n = q.sourceName || '';
+  for (const [k, v] of Object.entries(SCHOOL_KEY)) if (n.includes(k)) return v;
+  return 'pretest_school';
+}
 function sourceCategory(q) {
   const text = [typeof q.source === 'string' ? q.source : JSON.stringify(q.source || {}),
                 q.sourceName, q.examSet, q.examSetCode].filter(Boolean).join(' ').toLowerCase();
-  if (text.includes('pretest_school')) return 'pretest_school';
+  if (text.includes('pretest_school')) return schoolKey(q);
   if (text.includes('o-net') || text.includes('onet') || text.includes('โอเน็ต')) return 'onet';
   if (text.includes('svch-') || text.includes('สวช')) return 'svch';
   if (text.includes('teset')) return 'teset';
@@ -100,7 +112,7 @@ function sourceYear(q) {
 }
 function sourceLabel(q) {
   const cat = sourceCategory(q);
-  const base = (cat === 'pretest_school' && q.sourceName) || SRC_LABEL[cat] || q.sourceName ||
+  const base = ((cat === 'pretest_school' || cat.startsWith('pre_')) && q.sourceName) || SRC_LABEL[cat] || q.sourceName ||
     (q.source && typeof q.source === 'object' ? q.source.examName : '') || 'แหล่งข้อสอบ';
   const year = sourceYear(q);
   return `${base}${year ? ' ' + year : ''}`;
@@ -127,7 +139,7 @@ function fillSets() {
     s.max ? `${s.label} · ${s.n} จาก ${s.max} ข้อ` : `${s.label} · ${s.n} ข้อ`, s.id)));
   if (list.some(s => s.id === keep)) els.set.value = keep;
   els.set.disabled = !list.length;
-  if (!list.length) els.set.options[0].textContent = '— วิชานี้ยังไม่ได้แยกชุด —';
+  if (!list.length) els.set.options[0].textContent = '— ยังไม่ได้แยกเป็นชุด (สุ่มรวม) —';
 }
 function updateAvailability() {
   const m = meta();
