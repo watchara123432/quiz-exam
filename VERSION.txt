@@ -1,6 +1,15 @@
 Quiz Engine: Complete Question Bank
-Version: 3.10
+Version: 3.12
 Updated: 2026-12-15
+
+Satriwithaya normal-class pretests v3.12:
+- Added 90 social-studies questions (2567, 2568, 2569) OCR'd from scans and
+  checked against the page images; 8 figures.
+
+Suankularb normal-class pretests v3.11:
+- Added 124 social-studies questions (rounds 9, 10, 12, 13 = 2565, 2566, 2568, 2569).
+  Round 11 duplicates the book set added in v3.10; that set relabelled to 2567 and
+  2 answers corrected from the official key.
 
 Other-school pretests v3.10:
 - Added 152 social-studies questions from 4 schools' M.1 entrance pretests
