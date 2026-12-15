@@ -1,6 +1,11 @@
 Quiz Engine: Complete Question Bank
-Version: 3.9
-Updated: 2026-08-28
+Version: 3.10
+Updated: 2026-12-15
+
+Other-school pretests v3.10:
+- Added 152 social-studies questions from 4 schools' M.1 entrance pretests
+  (Bodindecha 2565, Satriwithaya 2566, Horwang 2567, Suankularb 2568) as
+  source 'pretest_school' with 4 whole-paper sets.
 
 Reorganization + TESET v3.9:
 - Merged duplicate English topics: 8 -> 4 (ENG-01..ENG-04). The 5 Thai-named

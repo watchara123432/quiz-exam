@@ -73,10 +73,12 @@ const flatten = name => Object.entries(bank[name] || {})
 const SRC_LABEL = {
   samsen_normal: 'สามเสนห้องปกติ', samsen_special: 'สามเสนห้องพิเศษ',
   tedet: 'TEDET', teset: 'TESET', svch: 'สวช.', onet: 'O-NET',
+  pretest_school: 'Pre-test โรงเรียนอื่น',
 };
 function sourceCategory(q) {
   const text = [typeof q.source === 'string' ? q.source : JSON.stringify(q.source || {}),
                 q.sourceName, q.examSet, q.examSetCode].filter(Boolean).join(' ').toLowerCase();
+  if (text.includes('pretest_school')) return 'pretest_school';
   if (text.includes('o-net') || text.includes('onet') || text.includes('โอเน็ต')) return 'onet';
   if (text.includes('svch-') || text.includes('สวช')) return 'svch';
   if (text.includes('teset')) return 'teset';
@@ -97,7 +99,8 @@ function sourceYear(q) {
   return '';
 }
 function sourceLabel(q) {
-  const base = SRC_LABEL[sourceCategory(q)] || q.sourceName ||
+  const cat = sourceCategory(q);
+  const base = (cat === 'pretest_school' && q.sourceName) || SRC_LABEL[cat] || q.sourceName ||
     (q.source && typeof q.source === 'object' ? q.source.examName : '') || 'แหล่งข้อสอบ';
   const year = sourceYear(q);
   return `${base}${year ? ' ' + year : ''}`;
