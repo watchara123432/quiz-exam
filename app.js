@@ -76,11 +76,12 @@ const SRC_LABEL = {
   pretest_school: 'Pre-test โรงเรียนอื่น',
   pre_bodindecha: 'บดินทรเดชา', pre_satri: 'สตรีวิทยา',
   pre_suankularb: 'สวนกุหลาบวิทยาลัย', pre_horwang: 'หอวัง',
+  gk_current: 'ความรู้ทั่วไป/ข่าวปัจจุบัน', pre_triamudom: 'เตรียมอุดมศึกษา',
 };
 /* แยก Pre-test โรงเรียนอื่นเป็นรายโรงเรียน ตาม sourceName */
 const SCHOOL_KEY = {
   'บดินทร': 'pre_bodindecha', 'สตรีวิทยา': 'pre_satri',
-  'สวนกุหลาบ': 'pre_suankularb', 'หอวัง': 'pre_horwang',
+  'สวนกุหลาบ': 'pre_suankularb', 'หอวัง': 'pre_horwang', 'เตรียมอุดม': 'pre_triamudom',
 };
 function schoolKey(q) {
   const n = q.sourceName || '';
@@ -90,6 +91,7 @@ function schoolKey(q) {
 function sourceCategory(q) {
   const text = [typeof q.source === 'string' ? q.source : JSON.stringify(q.source || {}),
                 q.sourceName, q.examSet, q.examSetCode].filter(Boolean).join(' ').toLowerCase();
+  if (text.includes('gk-current')) return 'gk_current';
   if (text.includes('pretest_school')) return schoolKey(q);
   if (text.includes('o-net') || text.includes('onet') || text.includes('โอเน็ต')) return 'onet';
   if (text.includes('svch-') || text.includes('สวช')) return 'svch';
