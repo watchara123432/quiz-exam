@@ -72,7 +72,7 @@ const flatten = name => Object.entries(bank[name] || {})
 /* ── ที่มาข้อสอบ ────────────────────────────────────────────────────────── */
 const SRC_LABEL = {
   samsen_normal: 'สามเสนห้องปกติ', samsen_special: 'สามเสนห้องพิเศษ',
-  tedet: 'TEDET', teset: 'TESET', svch: 'สวช.', onet: 'O-NET',
+  tedet: 'TEDET', teset: 'TESET', svch: 'สวช. รอบจังหวัด', svch_nat: 'สวช. รอบประเทศ', onet: 'O-NET',
   pretest_school: 'Pre-test โรงเรียนอื่น',
   pre_bodindecha: 'บดินทรเดชา', pre_satri: 'สตรีวิทยา',
   pre_suankularb: 'สวนกุหลาบวิทยาลัย', pre_horwang: 'หอวัง',
@@ -94,6 +94,7 @@ function sourceCategory(q) {
   if (text.includes('gk-current')) return 'gk_current';
   if (text.includes('pretest_school')) return schoolKey(q);
   if (text.includes('o-net') || text.includes('onet') || text.includes('โอเน็ต')) return 'onet';
+  if (text.includes('svchn-') || text.includes('รอบประเทศ')) return 'svch_nat';
   if (text.includes('svch-') || text.includes('สวช')) return 'svch';
   if (text.includes('teset')) return 'teset';
   if (text.includes('tedet')) return 'tedet';
