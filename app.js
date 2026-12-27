@@ -77,11 +77,13 @@ const SRC_LABEL = {
   pre_bodindecha: 'บดินทรเดชา', pre_satri: 'สตรีวิทยา',
   pre_suankularb: 'สวนกุหลาบวิทยาลัย', pre_horwang: 'หอวัง',
   gk_current: 'ความรู้ทั่วไป/ข่าวปัจจุบัน', pre_triamudom: 'เตรียมอุดมศึกษา',
+  pre_satitpathumwan: 'สาธิตปทุมวัน',
 };
 /* แยก Pre-test โรงเรียนอื่นเป็นรายโรงเรียน ตาม sourceName */
 const SCHOOL_KEY = {
   'บดินทร': 'pre_bodindecha', 'สตรีวิทยา': 'pre_satri',
   'สวนกุหลาบ': 'pre_suankularb', 'หอวัง': 'pre_horwang', 'เตรียมอุดม': 'pre_triamudom',
+  'สาธิตปทุมวัน': 'pre_satitpathumwan',
 };
 function schoolKey(q) {
   const n = q.sourceName || '';
