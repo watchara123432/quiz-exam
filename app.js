@@ -28,8 +28,23 @@ let questions = [], answers = [], index = 0, mode = 'study', locked = [], sequen
 /* ── ตัวช่วยทั่วไป ───────────────────────────────────────────────────────── */
 const escapeHtml = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-const fmt = v => escapeHtml(v).replace(/\n/g, '<br>')
-  .replace(/(\d[\d,]*(?:\.\d+)?)\s*\/\s*(\d[\d,]*(?:\.\d+)?)/g,
+/* สัญลักษณ์คณิตศาสตร์ (v3.27) ซ้อนกันได้: ⟦f|เศษ|ส่วน⟧ ⟦r|อันดับราก|ค่า⟧ ⟦^|เลขชี้กำลัง⟧ ⟦o|AB⟧ = เส้นขีดบน ⟦h|E⟧ = มุม ⟦d|7⟧ = จุดเลขซ้ำ */
+const MATH = {
+  f: (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`,
+  r: (n, x) => `<span class="root">${n ? `<sup>${n}</sup>` : ''}√<span>${x}</span></span>`,
+  '^': x => `<sup class="pow">${x}</sup>`,
+  o: x => `<span class="over">${x}</span>`,
+  h: x => `<span class="hat">${x}</span>`,
+  d: x => `<span class="dot">${x}</span>`,
+};
+const mathHtml = s => {
+  const re = /⟦([fr^ohd])\|([^⟦⟧]*)⟧/g;
+  for (let n = 0; n < 9 && s.includes('⟦'); n++) s = s.replace(re, (_, k, x) => MATH[k](...x.split('|')));
+  return s;
+};
+const fmt = v => mathHtml(escapeHtml(v)).replace(/\n/g, '<br>')
+  .replace(/\((\d+,\d{1,2})\/(\d+,\d{1,2})\)/g, '(<span class="frac"><span>$1</span><span>$2</span></span>)')
+  .replace(/(\d+(?:,\d{3})*(?:\.\d+)?)\s*\/\s*(\d+(?:,\d{3})*(?:\.\d+)?)/g,
            '<span class="frac"><span>$1</span><span>$2</span></span>');
 const normalize = v => String(v ?? '').replaceAll(',', '').trim().toLowerCase();
 const meta = () => IDX.subjects.find(s => s.name === els.subject.value) || null;

@@ -9,3 +9,11 @@
 .fields select:disabled{background:#f7f4f8;color:var(--muted);cursor:not-allowed}
 #noTag{background:#f0ecfa;color:var(--purple)}
 button:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+
+/* v3.27 — สัญลักษณ์คณิตศาสตร์ในโจทย์ (ราก เลขชี้กำลัง เส้นขีดบน มุม จุดเลขซ้ำ) */
+.frac .frac{font-size:.9em;margin:0 .1em}
+.root{white-space:nowrap}.root>span{border-top:1.4px solid currentColor;padding:0 .1em 0 .05em}.root>sup{font-size:.6em;line-height:0;margin-right:-.35em}
+.pow{font-size:.72em;line-height:0;white-space:nowrap}.pow .frac{font-size:.85em}
+.over{display:inline-block;line-height:1.05;border-top:1.4px solid currentColor}
+.hat,.dot{position:relative;display:inline-block;line-height:1}.hat::before,.dot::before{position:absolute;left:0;right:0;text-align:center;line-height:1;font-weight:400}
+.hat::before{content:"ˆ";top:-.36em}.dot::before{content:"";width:.17em;height:.17em;border-radius:50%;background:currentColor;margin:0 auto;top:-.12em}
