@@ -16991,7 +16991,6 @@
      "D"
     ],
     "answerIndex": 0,
-    "sharedContext": "C",
     "image": "figures/spwt5_sci_q26.png",
     "type": "real",
     "source": {
@@ -17019,7 +17018,6 @@
      "A และ B"
     ],
     "answerIndex": 1,
-    "sharedContext": "C",
     "image": "figures/spwt5_sci_q27.png",
     "type": "real",
     "source": {
