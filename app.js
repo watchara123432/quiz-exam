@@ -93,6 +93,7 @@ const SRC_LABEL = {
   pre_suankularb: 'สวนกุหลาบวิทยาลัย', pre_horwang: 'หอวัง',
   gk_current: 'ความรู้ทั่วไป/ข่าวปัจจุบัน', pre_triamudom: 'เตรียมอุดมศึกษา',
   pre_satitpathumwan: 'สาธิตปทุมวัน',
+  pre_hard500: '500 ข้อยาก',
 };
 /* แยก Pre-test โรงเรียนอื่นเป็นรายโรงเรียน ตาม sourceName */
 const SCHOOL_KEY = {
@@ -108,6 +109,7 @@ function schoolKey(q) {
 function sourceCategory(q) {
   const text = [typeof q.source === 'string' ? q.source : JSON.stringify(q.source || {}),
                 q.sourceName, q.examSet, q.examSetCode].filter(Boolean).join(' ').toLowerCase();
+  if (text.includes('hard500')) return 'pre_hard500';
   if (text.includes('gk-current')) return 'gk_current';
   if (text.includes('pretest_school')) return schoolKey(q);
   if (text.includes('o-net') || text.includes('onet') || text.includes('โอเน็ต')) return 'onet';
